@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="RedeTools — Preview da interface web minimalista para analistas de Redes, VoIP, Servidores e Firewall/VPN">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace; }
+      .up { text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <!-- Fundo externo matte -->
+  <rect width="1280" height="720" fill="#262626" />
+
+  <!-- Moldura da janela do navegador (cantos retos 0px) -->
+  <rect x="40" y="30" width="1200" height="660" fill="#363636" stroke="#555555" stroke-width="1" />
+
+  <!-- Barra da janela -->
+  <rect x="40" y="30" width="1200" height="28" fill="#242424" />
+  <line x1="40" y1="58" x2="1240" y2="58" stroke="#484848" stroke-width="1" />
+  <rect x="56" y="40" width="8" height="8" fill="#ff6766" />
+  <rect x="70" y="40" width="8" height="8" fill="#d1a054" />
+  <rect x="84" y="40" width="8" height="8" fill="#66a182" />
+  <text x="640" y="48" text-anchor="middle" fill="#8f8f8f" font-size="11" class="mono">http://127.0.0.1:3777  —  RedeTools v1.0.0</text>
+
+  <!-- Barra de Navegacao Horizontal no Topo -->
+  <rect x="41" y="58" width="1198" height="58" fill="#2f2f2f" />
+  <line x1="40" y1="116" x2="1240" y2="116" stroke="#555555" stroke-width="1" />
+
+  <!-- Logo Nuvem + REDETOOLS -->
+  <rect x="64" y="70" width="34" height="34" fill="#66a182" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" />
+  <g transform="translate(71 77) scale(0.83)">
+    <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.2 9.1 4 4 0 0 1 17.5 19Z" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="110" y="92" fill="#ffffff" font-size="13.5" font-weight="600" letter-spacing="2.2" class="sans">REDETOOLS</text>
+
+  <!-- 4 Menus Horizontais -->
+  <g class="sans" font-size="11" font-weight="500" letter-spacing="1.4">
+    <!-- Redes em Geral (Ativo) -->
+    <rect x="304" y="71" width="160" height="32" fill="#40564a" stroke="#66a182" stroke-width="1" />
+    <text x="384" y="91" text-anchor="middle" fill="#ffffff">REDES EM GERAL ▾</text>
+
+    <!-- VoIP -->
+    <rect x="474" y="71" width="88" height="32" fill="#383838" stroke="#666666" stroke-width="1" />
+    <text x="518" y="91" text-anchor="middle" fill="#e6e6e6">VOIP ▾</text>
+
+    <!-- Servidores -->
+    <rect x="572" y="71" width="132" height="32" fill="#383838" stroke="#666666" stroke-width="1" />
+    <text x="638" y="91" text-anchor="middle" fill="#e6e6e6">SERVIDORES ▾</text>
+
+    <!-- Firewall & VPN -->
+    <rect x="714" y="71" width="160" height="32" fill="#383838" stroke="#666666" stroke-width="1" />
+    <text x="794" y="91" text-anchor="middle" fill="#e6e6e6">FIREWALL &amp; VPN ▾</text>
+  </g>
+
+  <!-- Direita da Topbar: Favoritos + Node Status -->
+  <rect x="960" y="73" width="142" height="28" fill="#313131" stroke="#555555" stroke-width="1" />
+  <text x="970" y="91" fill="#bdbdbd" font-size="11" class="sans">Ativos Favoritos... ▾</text>
+
+  <rect x="1112" y="73" width="104" height="28" fill="#383838" stroke="#555555" stroke-width="1" />
+  <rect x="1123" y="83" width="8" height="8" fill="#66a182" />
+  <text x="1139" y="91" fill="#bdbdbd" font-size="11" class="mono">Node v24</text>
+
+  <!-- Subbarra de Titulo -->
+  <rect x="41" y="117" width="1198" height="54" fill="#3c3c3c" />
+  <line x1="40" y1="171" x2="1240" y2="171" stroke="#555555" stroke-width="1" />
+  <text x="64" y="140" fill="#ffffff" font-size="14" font-weight="500" letter-spacing="1.8" class="sans">VISÃO GERAL</text>
+  <text x="64" y="159" fill="#bdbdbd" font-size="11.5" class="sans">Maleta de diagnóstico para o dia a dia — 100% TypeScript &amp; Node.js</text>
+  <text x="1216" y="149" text-anchor="end" fill="#66a182" font-size="11" class="mono">SERVIDOR ONLINE • v1.0.0</text>
+
+  <!-- Card Atalho Rapido -->
+  <rect x="64" y="188" width="1152" height="78" fill="#424242" stroke="#555555" stroke-width="1" />
+  <text x="82" y="208" fill="#949494" font-size="10" font-weight="600" letter-spacing="1.2" class="sans">ATALHO RÁPIDO DE DIAGNÓSTICO (IP, DOMÍNIO, URL OU SERVIDOR SIP)</text>
+  <rect x="82" y="218" width="510" height="34" fill="#313131" stroke="#555555" stroke-width="1" />
+  <text x="94" y="239" fill="#f3f3f3" font-size="12.5" class="mono">192.168.10.1</text>
+
+  <!-- Botoes Matte Retangulares -->
+  <g class="sans" font-size="11" font-weight="500" letter-spacing="1.4">
+    <rect x="604" y="218" width="96" height="34" fill="#66a182" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+    <text x="652" y="239" text-anchor="middle" fill="#ffffff">PING</text>
+
+    <rect x="710" y="218" width="92" height="34" fill="#4f4f4f" stroke="#999999" stroke-width="1" />
+    <text x="756" y="239" text-anchor="middle" fill="#f3f3f3">DNS</text>
+
+    <rect x="812" y="218" width="128" height="34" fill="#4f4f4f" stroke="#999999" stroke-width="1" />
+    <text x="876" y="239" text-anchor="middle" fill="#f3f3f3">PORT SCAN</text>
+
+    <rect x="950" y="218" width="136" height="34" fill="#ff6766" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+    <text x="1018" y="239" text-anchor="middle" fill="#ffffff">SIP OPTIONS</text>
+
+    <rect x="1096" y="218" width="102" height="34" fill="#4f4f4f" stroke="#999999" stroke-width="1" />
+    <text x="1147" y="239" text-anchor="middle" fill="#f3f3f3">HTTP / TLS</text>
+  </g>
+
+  <!-- Linha de 4 KPIs -->
+  <g>
+    <!-- KPI 1 -->
+    <rect x="64" y="282" width="276" height="68" fill="#3c3c3c" stroke="#555555" stroke-width="1" />
+    <text x="80" y="302" fill="#949494" font-size="10" letter-spacing="1.1" class="sans">LATÊNCIA MÉDIA (ICMP)</text>
+    <text x="80" y="326" fill="#66a182" font-size="20" font-weight="600" class="mono">12.4 ms</text>
+    <text x="80" y="342" fill="#bdbdbd" font-size="11" class="mono">Jitter 1.1 ms • Perda 0%</text>
+
+    <!-- KPI 2 -->
+    <rect x="356" y="282" width="276" height="68" fill="#3c3c3c" stroke="#555555" stroke-width="1" />
+    <text x="372" y="302" fill="#949494" font-size="10" letter-spacing="1.1" class="sans">SIP OPTIONS (UDP 5060)</text>
+    <text x="372" y="326" fill="#66a182" font-size="20" font-weight="600" class="mono">200 OK</text>
+    <text x="372" y="342" fill="#bdbdbd" font-size="11" class="mono">Asterisk PBX • RTT 9.8 ms</text>
+
+    <!-- KPI 3 -->
+    <rect x="648" y="282" width="276" height="68" fill="#3c3c3c" stroke="#555555" stroke-width="1" />
+    <text x="664" y="302" fill="#949494" font-size="10" letter-spacing="1.1" class="sans">SNMP INTERFACES (MK-CORE)</text>
+    <text x="664" y="326" fill="#ffffff" font-size="20" font-weight="600" class="mono">22 / 24 UP</text>
+    <text x="664" y="342" fill="#bdbdbd" font-size="11" class="mono">Uptime 42d 11h • 1 Gbps</text>
+
+    <!-- KPI 4 -->
+    <rect x="940" y="282" width="276" height="68" fill="#3c3c3c" stroke="#555555" stroke-width="1" />
+    <text x="956" y="302" fill="#949494" font-size="10" letter-spacing="1.1" class="sans">CERTIFICADO SSL / TLS</text>
+    <text x="956" y="326" fill="#66a182" font-size="20" font-weight="600" class="mono">84 DIAS</text>
+    <text x="956" y="342" fill="#bdbdbd" font-size="11" class="mono">TLSv1.3 • Cadeia válida</text>
+  </g>
+
+  <!-- Painel Esquerdo: MTR & Latencia em Tempo Real -->
+  <rect x="64" y="366" width="568" height="304" fill="#424242" stroke="#555555" stroke-width="1" />
+  <text x="82" y="390" fill="#ffffff" font-size="12" font-weight="600" letter-spacing="1.2" class="sans">MTR &amp; LATÊNCIA EM TEMPO REAL</text>
+  <rect x="526" y="375" width="88" height="22" fill="#66a182" />
+  <text x="570" y="390" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600" letter-spacing="1" class="mono">ATIVO • SSE</text>
+  <line x1="82" y1="402" x2="614" y2="402" stroke="#555555" stroke-width="1" />
+
+  <!-- Grafico Sparkline -->
+  <rect x="82" y="414" width="532" height="92" fill="#292929" stroke="#555555" stroke-width="1" />
+  <line x1="94" y1="432" x2="602" y2="432" stroke="#424242" stroke-width="1" />
+  <line x1="94" y1="460" x2="602" y2="460" stroke="#424242" stroke-dasharray="4 4" stroke-width="1" />
+  <line x1="94" y1="488" x2="602" y2="488" stroke="#424242" stroke-width="1" />
+  <text x="98" y="428" fill="#888888" font-size="9.5" class="mono">25 ms</text>
+  <text x="98" y="456" fill="#888888" font-size="9.5" class="mono">12 ms</text>
+  <polyline fill="none" stroke="#66a182" stroke-width="2.2" points="104,468 154,462 204,458 254,466 304,454 354,440 404,460 454,456 504,463 554,458 598,461" />
+  <g fill="#66a182">
+    <rect x="101" y="465" width="6" height="6" />
+    <rect x="151" y="459" width="6" height="6" />
+    <rect x="201" y="455" width="6" height="6" />
+    <rect x="251" y="463" width="6" height="6" />
+    <rect x="301" y="451" width="6" height="6" />
+    <rect x="351" y="437" width="6" height="6" />
+    <rect x="401" y="457" width="6" height="6" />
+    <rect x="451" y="453" width="6" height="6" />
+    <rect x="501" y="460" width="6" height="6" />
+    <rect x="551" y="455" width="6" height="6" />
+    <rect x="595" y="458" width="6" height="6" />
+  </g>
+
+  <!-- Tabela MTR -->
+  <rect x="82" y="518" width="532" height="136" fill="#363636" stroke="#555555" stroke-width="1" />
+  <rect x="82" y="518" width="532" height="26" fill="#313131" />
+  <g class="mono" font-size="10.5" fill="#949494">
+    <text x="94" y="535">#</text>
+    <text x="122" y="535">SALTO / IP</text>
+    <text x="366" y="535">PERDA</text>
+    <text x="438" y="535">MÉDIA</text>
+    <text x="530" y="535">STATUS</text>
+  </g>
+  <line x1="82" y1="544" x2="614" y2="544" stroke="#555555" stroke-width="1" />
+
+  <g class="mono" font-size="11">
+    <!-- Row 1 -->
+    <text x="94" y="564" fill="#bdbdbd">1</text>
+    <text x="122" y="564" fill="#ffffff">192.168.10.1 <tspan fill="#949494">(gw-matriz)</tspan></text>
+    <text x="366" y="564" fill="#66a182">0.0%</text>
+    <text x="438" y="564" fill="#f3f3f3">0.8 ms</text>
+    <rect x="530" y="552" width="44" height="17" fill="#66a182" />
+    <text x="552" y="564" text-anchor="middle" fill="#ffffff" font-size="9.5">OK</text>
+    <line x1="82" y1="572" x2="614" y2="572" stroke="#4a4a4a" stroke-width="1" />
+
+    <!-- Row 2 -->
+    <text x="94" y="592" fill="#bdbdbd">2</text>
+    <text x="122" y="592" fill="#ffffff">100.64.0.1 <tspan fill="#949494">(bng-operadora)</tspan></text>
+    <text x="366" y="592" fill="#66a182">0.0%</text>
+    <text x="438" y="592" fill="#f3f3f3">4.2 ms</text>
+    <rect x="530" y="580" width="44" height="17" fill="#66a182" />
+    <text x="552" y="592" text-anchor="middle" fill="#ffffff" font-size="9.5">OK</text>
+    <line x1="82" y1="600" x2="614" y2="600" stroke="#4a4a4a" stroke-width="1" />
+
+    <!-- Row 3 -->
+    <text x="94" y="619" fill="#bdbdbd">3</text>
+    <text x="122" y="619" fill="#ffffff">200.160.2.3 <tspan fill="#949494">(ix-sp.br)</tspan></text>
+    <text x="366" y="619" fill="#66a182">0.0%</text>
+    <text x="438" y="619" fill="#f3f3f3">11.6 ms</text>
+    <rect x="530" y="607" width="44" height="17" fill="#66a182" />
+    <text x="552" y="619" text-anchor="middle" fill="#ffffff" font-size="9.5">OK</text>
+    <line x1="82" y1="627" x2="614" y2="627" stroke="#4a4a4a" stroke-width="1" />
+
+    <!-- Row 4 -->
+    <text x="94" y="646" fill="#bdbdbd">4</text>
+    <text x="122" y="646" fill="#ffffff">1.1.1.1 <tspan fill="#949494">(one.one.one.one)</tspan></text>
+    <text x="366" y="646" fill="#66a182">0.0%</text>
+    <text x="438" y="646" fill="#f3f3f3">12.4 ms</text>
+    <rect x="530" y="634" width="44" height="17" fill="#66a182" />
+    <text x="552" y="646" text-anchor="middle" fill="#ffffff" font-size="9.5">OK</text>
+  </g>
+
+  <!-- Painel Direito: Maleta de Ferramentas (4 Categorias) -->
+  <rect x="648" y="366" width="568" height="304" fill="#424242" stroke="#555555" stroke-width="1" />
+  <text x="666" y="390" fill="#ffffff" font-size="12" font-weight="600" letter-spacing="1.2" class="sans">MALETA DO ANALISTA • 4 CATEGORIAS</text>
+  <line x1="666" y1="402" x2="1198" y2="402" stroke="#555555" stroke-width="1" />
+
+  <!-- Grade 2x4 de Cards de Ferramentas -->
+  <g>
+    <!-- 1 -->
+    <rect x="666" y="414" width="258" height="52" fill="#383838" stroke="#555555" stroke-width="1" />
+    <text x="678" y="434" fill="#ffffff" font-size="11.5" font-weight="600" letter-spacing="0.8" class="sans">MTR &amp; TRACEROUTE</text>
+    <rect x="862" y="421" width="52" height="16" fill="#40564a" stroke="#66a182" stroke-width="1" />
+    <text x="888" y="432" text-anchor="middle" fill="#d6ede0" font-size="9" class="mono">REDE</text>
+    <text x="678" y="453" fill="#bdbdbd" font-size="10.5" class="sans">Perda por salto e latência SSE</text>
+
+    <!-- 2 -->
+    <rect x="940" y="414" width="258" height="52" fill="#383838" stroke="#555555" stroke-width="1" />
+    <text x="952" y="434" fill="#ffffff" font-size="11.5" font-weight="600" letter-spacing="0.8" class="sans">SNMP RÁPIDO (v1/v2c)</text>
+    <rect x="1136" y="421" width="52" height="16" fill="#40564a" stroke="#66a182" stroke-width="1" />
+    <text x="1162" y="432" text-anchor="middle" fill="#d6ede0" font-size="9" class="mono">REDE</text>
+    <text x="952" y="453" fill="#bdbdbd" font-size="10.5" class="sans">Switch, OLT, MikroTik e Walk OID</text>
+
+    <!-- 3 -->
+    <rect x="666" y="476" width="258" height="52" fill="#383838" stroke="#555555" stroke-width="1" />
+    <text x="678" y="496" fill="#ffffff" font-size="11.5" font-weight="600" letter-spacing="0.8" class="sans">ASN &amp; PREFIXOS BGP</text>
+    <rect x="862" y="483" width="52" height="16" fill="#40564a" stroke="#66a182" stroke-width="1" />
+    <text x="888" y="494" text-anchor="middle" fill="#d6ede0" font-size="9" class="mono">REDE</text>
+    <text x="678" y="515" fill="#bdbdbd" font-size="10.5" class="sans">RIPEstat, RDAP e Address-List</text>
+
+    <!-- 4 -->
+    <rect x="940" y="476" width="258" height="52" fill="#383838" stroke="#555555" stroke-width="1" />
+    <text x="952" y="496" fill="#ffffff" font-size="11.5" font-weight="600" letter-spacing="0.8" class="sans">SIP OPTIONS &amp; STUN</text>
+    <rect x="1136" y="483" width="52" height="16" fill="#5e3c3c" stroke="#ff6766" stroke-width="1" />
+    <text x="1162" y="494" text-anchor="middle" fill="#ffd4d4" font-size="9" class="mono">VOIP</text>
+    <text x="952" y="515" fill="#bdbdbd" font-size="10.5" class="sans">RFC 3261 + Detecção NAT/CGNAT</text>
+
+    <!-- 5 -->
+    <rect x="666" y="538" width="258" height="52" fill="#383838" stroke="#555555" stroke-width="1" />
+    <text x="678" y="558" fill="#ffffff" font-size="11.5" font-weight="600" letter-spacing="0.8" class="sans">DIALPLAN &amp; BANDA MOS</text>
+    <rect x="862" y="545" width="52" height="16" fill="#5e3c3c" stroke="#ff6766" stroke-width="1" />
+    <text x="888" y="556" text-anchor="middle" fill="#ffd4d4" font-size="9" class="mono">VOIP</text>
+    <text x="678" y="577" fill="#bdbdbd" font-size="10.5" class="sans">Asterisk pjsip.conf, SDP e Codecs</text>
+
+    <!-- 6 -->
+    <rect x="940" y="538" width="258" height="52" fill="#383838" stroke="#555555" stroke-width="1" />
+    <text x="952" y="558" fill="#ffffff" font-size="11.5" font-weight="600" letter-spacing="0.8" class="sans">E-MAIL, RBL &amp; NTP</text>
+    <rect x="1132" y="545" width="56" height="16" fill="#66a182" />
+    <text x="1160" y="556" text-anchor="middle" fill="#ffffff" font-size="9" class="mono">INFRA</text>
+    <text x="952" y="577" fill="#bdbdbd" font-size="10.5" class="sans">SPF, DMARC, STARTTLS e Drift NTP</text>
+
+    <!-- 7 -->
+    <rect x="666" y="600" width="258" height="52" fill="#383838" stroke="#555555" stroke-width="1" />
+    <text x="678" y="620" fill="#ffffff" font-size="11.5" font-weight="600" letter-spacing="0.8" class="sans">GERADOR WIREGUARD</text>
+    <rect x="854" y="607" width="60" height="16" fill="#534632" stroke="#d1a054" stroke-width="1" />
+    <text x="884" y="618" text-anchor="middle" fill="#f3d299" font-size="9" class="mono">FW/VPN</text>
+    <text x="678" y="639" fill="#bdbdbd" font-size="10.5" class="sans">Chaves X25519 + Linux &amp; MikroTik</text>
+
+    <!-- 8 -->
+    <rect x="940" y="600" width="258" height="52" fill="#383838" stroke="#555555" stroke-width="1" />
+    <text x="952" y="620" fill="#ffffff" font-size="11.5" font-weight="600" letter-spacing="0.8" class="sans">REGRAS &amp; SIMULADOR ACL</text>
+    <rect x="1128" y="607" width="60" height="16" fill="#534632" stroke="#d1a054" stroke-width="1" />
+    <text x="1158" y="618" text-anchor="middle" fill="#f3d299" font-size="9" class="mono">FW/VPN</text>
+    <text x="952" y="639" fill="#bdbdbd" font-size="10.5" class="sans">MikroTik, iptables, Cisco e Forti</text>
+  </g>
+</svg>

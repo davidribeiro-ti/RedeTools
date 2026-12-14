@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 156" width="600" height="156" role="img" aria-label="Logo RedeTools">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Base matte charcoal (cantos retos 0px) -->
+  <rect width="600" height="156" fill="#2f2f2f" />
+  <rect x="0.5" y="0.5" width="599" height="155" fill="none" stroke="#555555" stroke-width="1" />
+
+  <!-- Quadrado verde salvia com icone de nuvem -->
+  <rect x="34" y="34" width="84" height="84" fill="#66a182" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.2" />
+  <g transform="translate(50 50) scale(2.15)">
+    <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.2 9.1 4 4 0 0 1 17.5 19Z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Tipografia principal -->
+  <text x="142" y="76" fill="#ffffff" font-size="36" font-weight="600" letter-spacing="6" class="sans">REDETOOLS</text>
+  <text x="144" y="106" fill="#bdbdbd" font-size="12.5" letter-spacing="1.6" class="mono">REDES  •  VOIP  •  SERVIDORES  •  FIREWALL &amp; VPN</text>
+
+  <!-- Faixa inferior matte com as 3 cores do tema -->
+  <rect x="0" y="150" width="240" height="6" fill="#66a182" />
+  <rect x="240" y="150" width="240" height="6" fill="#4f4f4f" />
+  <rect x="480" y="150" width="120" height="6" fill="#ff6766" />
+</svg>

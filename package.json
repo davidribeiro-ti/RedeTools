@@ -1,0 +1,40 @@
+{
+  "name": "redetools",
+  "version": "1.0.0",
+  "description": "Maleta de ferramentas web para analistas de redes, VoIP e servidores — 100% TypeScript e Node.js",
+  "type": "module",
+  "bin": {
+    "redetools": "./dist/cli.js"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build:server": "tsc -p tsconfig.json",
+    "build:client": "tsc -p tsconfig.client.json",
+    "copy:assets": "node scripts/copy-assets.mjs",
+    "build": "npm run build:server && npm run build:client && npm run copy:assets",
+    "start": "node dist/cli.js",
+    "dev": "npm run build && node dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": [
+    "network",
+    "redes",
+    "voip",
+    "sip",
+    "servers",
+    "noc",
+    "sysadmin",
+    "typescript",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

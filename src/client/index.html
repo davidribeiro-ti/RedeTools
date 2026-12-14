@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedeTools — Maleta do Analista de Redes, VoIP &amp; Servidores</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topnav">
+      <div class="topnav-inner">
+        <button type="button" class="brand" id="brandHomeBtn" title="Ir para Visão Geral">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.2 9.1 4 4 0 0 1 17.5 19Z" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">RedeTools</div>
+          </div>
+        </button>
+
+        <nav class="topnav-menu" id="topNavMenu" aria-label="Navegação principal"></nav>
+
+        <div class="topnav-right">
+          <select id="quickAssetSelect" title="Preencher ativo salvo na ferramenta atual" class="topnav-select">
+            <option value="">Ativos Favoritos...</option>
+          </select>
+          <div class="status-pill" title="Status do servidor Node local">
+            <span class="status-dot" id="serverStatusDot"></span>
+            <span id="runtimeBadge">Node.js</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="subbar">
+      <div class="subbar-inner">
+        <div>
+          <h1 class="view-title" id="viewTitle">Visão Geral</h1>
+          <p class="view-subtitle" id="viewSubtitle">Maleta de diagnóstico para o dia a dia do analista</p>
+        </div>
+        <span class="small muted" id="serverStatusText"></span>
+      </div>
+    </div>
+
+    <main class="content" id="viewContainer"></main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script type="module" src="/js/client/main.js"></script>
+</body>
+</html>

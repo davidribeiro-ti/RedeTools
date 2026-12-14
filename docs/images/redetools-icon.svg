@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Ícone RedeTools">
+  <!-- Fundo matte verde salvia (cantos retos 0px) -->
+  <rect width="512" height="512" fill="#66a182" />
+  <rect x="18" y="18" width="476" height="476" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="4" />
+
+  <!-- Nuvem minimalista centralizada -->
+  <g transform="translate(88 88) scale(14)">
+    <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.2 9.1 4 4 0 0 1 17.5 19Z" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
