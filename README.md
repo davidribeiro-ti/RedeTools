@@ -1,108 +1,156 @@
-<p align="center">
-  <img src="docs/images/redetools-logo.svg" alt="RedeTools Logo" width="560" />
-</p>
+<div align="center">
 
-# RedeTools v1.0.0
+<img src="docs/images/redetools-logo.svg" alt="RedeTools Logo" width="520" />
 
-Maleta web minimalista de diagnóstico e utilitários para o dia a dia de analistas de **Redes, VoIP, Servidores e Firewall/VPN**.
+# RedeTools
+
+**Maleta web minimalista de diagnóstico para analistas de Redes, VoIP, Servidores e Firewall/VPN**
+
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Runtime Deps](https://img.shields.io/badge/Runtime%20Deps-Zero-2EA043?style=flat-square)](#arquitetura)
+[![License](https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square)](#licença)
+
+*Construída 100% com TypeScript e APIs nativas do Node.js — sem Express, sem React e sem dependências pesadas de runtime.*
+
+</div>
+
+---
 
 ![RedeTools — Preview da Interface](docs/images/redetools-preview.svg)
 
-Construída **exclusivamente com TypeScript e Node.js nativo** — **zero dependências de runtime** (sem Express, sem React, sem frameworks pesados) — inicializada diretamente pelo terminal e acessível no navegador.
+## Sumário
+
+- [Visão Geral](#visão-geral)
+- [Ferramentas Incluídas](#ferramentas-incluídas)
+- [Início Rápido](#início-rápido)
+- [Opções da CLI](#opções-da-cli)
+- [Scripts de Desenvolvimento e Testes](#scripts-de-desenvolvimento-e-testes)
+- [Arquitetura](#arquitetura)
+- [Licença](#licença)
+
+---
+
+## Visão Geral
+
+O **RedeTools** concentra em uma interface web local, rápida e autossuficiente os diagnósticos diários de operações **NOC, Redes, Telecom/VoIP e Infraestrutura**. Ele sobe diretamente pelo terminal, utiliza streaming em tempo real via **Server-Sent Events (SSE)** e implementa protocolos de rede nativamente sobre `node:net`, `node:dgram`, `node:dns`, `node:tls` e `node:crypto`.
 
 ---
 
 ## Ferramentas Incluídas
 
-### 1. Redes em Geral
-- **Ping & TCP Ping (Tempo Real)**: streaming SSE (ICMP ou handshake TCP `host:porta`) com sparkline SVG ao vivo, perda, mín/méd/máx, jitter e cópia de evidência.
-- **MTR Integrado**: combina Traceroute + Ping contínuo paralelo por salto via SSE, diferenciando rate-limit ICMP (CoPP) de perda real propagada até o destino.
-- **Traceroute**: rastreamento salto a salto (`tracert`/`traceroute`) com streaming em tempo real.
-- **DNS & Propagação**: consulta `A`, `AAAA`, `CNAME`, `MX`, `TXT`, `NS`, `SOA`, `SRV`, `PTR`, `CAA` e `NAPTR`, resolver customizado e comparação lado a lado entre 5 servidores DNS.
-- **SNMP Rápido (v1 / v2c em UDP puro)**: encoder/decoder ASN.1 BER nativo — puxa `sysName`, `sysUpTime`, `sysDescr`, `ifTable` (status `UP`/`DOWN`, velocidade, MAC e tráfego In/Out de Switches, OLTs e MikroTik) e executa `Get` / `Walk` em OIDs customizados.
-- **ASN & Prefixos BGP (RIPEstat + RDAP)**: aceita ASN, IP público ou domínio; lista titular, país/RIR, contato abuse, vizinhos BGP e todos os blocos IPv4/IPv6 anunciados, com gerador de `/ip firewall address-list` para MikroTik.
-- **Scanner de Rede Local (LAN)**: descobre hosts ativos (`/23`–`/32`) via ICMP + TCP fallback e cruza com tabela ARP, MAC, fabricante OUI (offline + API `macvendors.com` com cache local) e DNS reverso.
-- **Scanner de Portas TCP & Banner Grabbing**: perfis prontos (Web, VoIP/Asterisk, Linux/Infra, Windows/AD, MikroTik/Switches, Bancos de Dados) e captura de banner.
-- **IPv4 / CIDR & Planejador VLSM**: rede, broadcast, faixa útil, máscara decimal, wildcard ACL, binário/hex e alocação automática de sub-redes VLSM.
-- **Calculadora IPv6**: expansão completa, compressão RFC 5952, classificação de escopo, DNS reverso (`ip6.arpa`) e divisor de sub-redes `/64`.
-- **WHOIS / MAC OUI / Wake-on-LAN**: WHOIS porta 43 com referral automático, normalizador + lookup OUI (`api.macvendors.com` + cache `data/oui-cache.json`) e envio de Magic Packet WoL via UDP.
+### 1. Redes & Roteamento
 
-### 2. VoIP
-- **SIP OPTIONS Ping (UDP / TCP)**: envia pacote real RFC 3261 `OPTIONS` para PBX/SBC/operadora, mede RTT, lê status SIP, `Server`/`User-Agent`, métodos `Allow` e dump completo.
-- **STUN & Tipo de NAT (RFC 5389)**: cliente STUN UDP puro que identifica IP público, porta mapeada e classifica **Sem NAT**, **NAT Cone** ou **NAT Simétrico / CGNAT**.
-- **DNS VoIP (RFC 3263)**: resolução automática de `NAPTR`, `_sip._udp`, `_sip._tcp`, `_sips._tcp` e IPs finais.
-- **Analisador SIP/SDP & Códigos SIP**: decodifica traces (`sngrep`/Wireshark/Asterisk) com alertas automáticos de IP privado em SDP/Contact, `rport` e DTMF RFC 2833 + tabela pesquisável `1xx–6xx`.
-- **Dialplan & PJSIP**: testador de padrões Asterisk (`_0[1-9][1-9]9XXXXXXXX`, strip/prepend) ou Regex + gerador de `pjsip.conf` para Ramal ou Tronco SIP.
-- **Calculadora de Banda VoIP & MOS**: banda simétrica e PPS por codec (`G.711`, `G.729`, `G.722`, `Opus`, `GSM`, `iLBC`, `G.726`) + estimador MOS / R-Factor (E-Model).
+| Ferramenta | Capacidades |
+| --- | --- |
+| **Ping & TCP Ping (Tempo Real)** | Streaming SSE (ICMP ou handshake TCP `host:porta`), sparkline SVG ao vivo, perda, mín/méd/máx, jitter e cópia de evidência. |
+| **MTR Integrado** | Combina Traceroute + Ping contínuo paralelo por salto via SSE, diferenciando rate-limit ICMP (CoPP) de perda real propagada. |
+| **Traceroute** | Rastreamento salto a salto (`tracert`/`traceroute`) com atualização em tempo real. |
+| **DNS & Propagação** | Consultas `A`, `AAAA`, `CNAME`, `MX`, `TXT`, `NS`, `SOA`, `SRV`, `PTR`, `CAA` e `NAPTR`, resolver customizado e comparativo entre 5 servidores DNS. |
+| **SNMP Rápido (v1 / v2c)** | Encoder/decoder ASN.1 BER em UDP puro: `sysName`, `sysUpTime`, `sysDescr`, `ifTable` (Switches, OLTs, MikroTik) e `Get`/`Walk` customizados. |
+| **ASN & Prefixos BGP** | Consulta RIPEstat + RDAP por ASN, IP público ou domínio, vizinhos BGP, blocos IPv4/IPv6 e gerador de `/ip firewall address-list` MikroTik. |
+| **Scanner LAN & Portas TCP** | Descoberta `/23`–`/32` (ICMP + TCP + ARP + MAC OUI + DNS reverso) e port scan com banner grabbing e perfis prontos (Web, VoIP, Infra, AD, DBs). |
+| **IPv4/VLSM & IPv6** | Sub-redes, wildcard ACL, planejador VLSM automático, compressão RFC 5952, `ip6.arpa` e divisor `/64`. |
+| **WHOIS, MAC OUI & WoL** | WHOIS porta 43 com referral, lookup OUI com cache local (`data/oui-cache.json`) e envio de Magic Packet Wake-on-LAN. |
 
-### 3. Servidores
-- **HTTP / HTTPS & Certificado SSL/TLS**: tempos DNS/TCP/TLS/TTFB/Total, cadeia de redirects, cabeçalhos, preview do corpo e validade detalhada do certificado TLS (dias restantes, SANs, emissor, protocolo e cipher).
-- **E-mail & Blacklist (RBL/DNSBL)**: auditoria `MX`, `SPF` (contagem recursiva do limite de 10 lookups), `DMARC`, `DKIM`, handshake **SMTP STARTTLS** e verificação simultânea em 8 blacklists públicas.
-- **Relógio NTP (UDP 123)**: mede desvio (`offset` em ms), delay, Stratum e RefID contra `a.st1.ntp.br`, `pool.ntp.org` ou NTP interno.
-- **Monitor Watchdog (NOC)**: monitoramento multi-alvos (`TCP`, `HTTP/S`, `SIP UDP` e `ICMP`) com auto-refresh e histórico de uptime.
-- **Diagnóstico Local**: interfaces locais, CPU/RAM, DNS do sistema, tabela ARP, tabela de rotas e portas abertas locais.
-- **Diff de Configurações**: comparação linha a linha (LCS) para MikroTik, Cisco, Nginx, Asterisk e `.env` com exportação de diff unificado.
-- **Cron / `chmod` / JWT**: simulador Crontab em português com próximas 6 execuções, calculadora `chmod`/`umask` e decodificador local de tokens JWT.
-- **Comandos (Runbook Dinâmico)**: preencha IP, porta, interface e serviço e copie comandos prontos de `tcpdump`, `sngrep`, `asterisk pjsip`, `openssl`, `curl`, `ss`, `journalctl`, MikroTik e PowerShell.
-- **Utilitários Rápidos**: gerador de senhas/SIP secrets, Base64/URL encode-decode, Unix Timestamp e conversor de banda.
-- **Ativos Favoritos (Inventário)**: salvo em `data/inventory.json` com seletor rápido no topo para abrir qualquer ativo em 1 clique nas ferramentas.
+### 2. VoIP & Telecom
+
+| Ferramenta | Capacidades |
+| --- | --- |
+| **SIP OPTIONS Ping (UDP / TCP)** | Envia pacote RFC 3261 `OPTIONS` real para PBX/SBC/operadora, mede RTT, status SIP, `User-Agent`, métodos `Allow` e dump completo. |
+| **STUN & Tipo de NAT (RFC 5389)** | Cliente STUN UDP puro que identifica IP público, porta mapeada e classifica *Sem NAT*, *NAT Cone* ou *NAT Simétrico / CGNAT*. |
+| **DNS VoIP (RFC 3263)** | Resolução automática de `NAPTR`, `_sip._udp`, `_sip._tcp`, `_sips._tcp` e IPs finais. |
+| **Analisador SIP/SDP & Códigos** | Decodifica traces (`sngrep`/Wireshark/Asterisk) alertando IP privado em SDP/Contact, `rport` e DTMF RFC 2833 + referência `1xx–6xx`. |
+| **Dialplan & PJSIP** | Testador de padrões Asterisk/Regex e gerador de `pjsip.conf` para ramais e troncos SIP. |
+| **Banda VoIP & MOS** | Banda simétrica e PPS por codec (`G.711`, `G.729`, `G.722`, `Opus`, `GSM`, `iLBC`, `G.726`) + estimador MOS / R-Factor (E-Model). |
+
+### 3. Servidores & Operação
+
+- **HTTP/HTTPS & Certificado TLS:** Tempos DNS/TCP/TLS/TTFB/Total, cadeia de redirects, cabeçalhos e validade detalhada do certificado (SANs, dias restantes, cipher).
+- **E-mail & Blacklist (RBL/DNSBL):** Auditoria `MX`, `SPF` (com contagem recursiva do limite de 10 lookups), `DMARC`, `DKIM`, handshake **SMTP STARTTLS** e checagem em 8 blacklists públicas.
+- **Relógio NTP (UDP 123):** Mede `offset` (ms), delay, Stratum e RefID contra `a.st1.ntp.br`, `pool.ntp.org` ou NTP interno.
+- **Monitor Watchdog (NOC):** Monitoramento multi-alvos (`TCP`, `HTTP/S`, `SIP UDP`, `ICMP`) com auto-refresh e histórico de uptime.
+- **Diagnóstico Local, Diff & Runbook:** Interfaces/rotas/portas locais, diff LCS para configs (MikroTik, Cisco, Nginx, Asterisk, `.env`), simulador Cron/`chmod`/JWT, runbook dinâmico de comandos e inventário de ativos favoritos (`data/inventory.json`).
 
 ### 4. Firewall & VPN
-- **Gerador WireGuard (X25519 Real)**: gera pares de chaves Curve25519 reais (`node:crypto`) + `PresharedKey` e monta configs `.conf` prontas para **Servidor Linux (`wg0.conf`)**, **Cliente (`cliente.conf`)** e **MikroTik RouterOS v7**.
-- **Gerador Multi-Vendor de Regras de Firewall**: gera simultaneamente sintaxe pronta para **MikroTik**, **`iptables`**, **`nftables`**, **UFW**, **Cisco IOS Extended ACL** e **FortiGate CLI**.
-- **Simulador de ACL / Regras**: simula um pacote (`IP Origem → Destino`, protocolo e porta) em ordem *first-match wins* + *Implicit Deny All*.
-- **MTU & Clamp TCP MSS para VPN**: calcula overhead, MTU efetivo e MSS TCP (IPv4/IPv6) para WireGuard, IPsec, GRE, OpenVPN, L2TP e VXLAN + comandos de Clamp MSS (MikroTik/Cisco/Linux).
-- **Descoberta de MTU (Path MTU Discovery)**: busca binária ao vivo com flag Don't Fragment (`-f` / `-M do`).
+
+- **Gerador WireGuard (X25519 real):** Chaves Curve25519 (`node:crypto`) + `PresharedKey` com arquivos prontos para Linux (`wg0.conf`), cliente e MikroTik RouterOS v7.
+- **Gerador Multi-Vendor de Firewall:** Sintaxe simultânea para **MikroTik**, `iptables`, `nftables`, **UFW**, **Cisco IOS Extended ACL** e **FortiGate CLI**.
+- **Simulador de ACL & Path MTU / MSS:** Avaliação *first-match wins* + *Implicit Deny All*, cálculo de overhead/MTU/MSS para WireGuard, IPsec, GRE, OpenVPN, L2TP e VXLAN e descoberta ao vivo de Path MTU.
 
 ---
 
-## Como Rodar
+## Início Rápido
 
 Requer **Node.js 20+** (testado em Node.js 24).
 
 ```bash
-# 1. Instalar devDependencies do compilador TypeScript
+# 1. Clone o repositório
+git clone https://github.com/davidribeiro-ti/RedeTools.git
+cd RedeTools
+
+# 2. Instale as dependências de compilação TypeScript
 npm install
 
-# 2. Compilar servidor e frontend TypeScript
+# 3. Compile servidor e interface
 npm run build
 
-# 3. Iniciar no terminal
-npm start
-```
-
-### Opções da CLI no Terminal
-
-```bash
-# Abrir automaticamente no navegador padrão
+# 4. Inicie o servidor local
 npm start -- --open
-
-# Escolher outra porta
-npm start -- --port 8080
-
-# Expor para a rede local (LAN) com proteção por token
-npm start -- --lan --port 3777 --token minha-chave-segura
-
-# Ver ajuda completa
-npm start -- --help
 ```
 
-### Scripts de Desenvolvimento e Qualidade
+---
+
+## Opções da CLI
+
+| Flag | Variável de Ambiente | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `-p, --port <num>` | `PORT` | `3777` | Porta HTTP do servidor web |
+| `-H, --host <ip>` | `HOST` | `127.0.0.1` | Endereço de bind |
+| `--lan` | — | — | Atalho para `--host 0.0.0.0` (acesso na rede local) |
+| `-t, --token <chave>` | `REDETOOLS_TOKEN` | — | Protege a interface web e a API com autenticação por token |
+| `-o, --open` | — | `false` | Abre automaticamente no navegador padrão |
+| `-h, --help` | — | — | Exibe a ajuda completa |
+
+> **Recomendação de segurança:** Ao expor na rede com `--lan`, utilize sempre `--token <chave-forte>` (ou `REDETOOLS_TOKEN`).
 
 ```bash
-npm run typecheck   # Verifica tipos TypeScript (servidor + frontend)
-npm run build       # Compila servidor, frontend e versiona assets
-npm test            # Roda a suíte de testes nativa (node:test)
+npm start -- --lan --port 3777 --token minha-chave-segura
+```
+
+---
+
+## Scripts de Desenvolvimento e Testes
+
+```bash
+npm run typecheck   # Valida tipos TypeScript (servidor + frontend)
+npm run build       # Compila servidor, frontend e copia assets
+npm test            # Executa a suíte nativa (node:test)
 npm run check       # Executa typecheck + build + test em sequência
-npm run clean       # Limpa a pasta dist/
+npm run clean       # Remove o diretório dist/
 ```
 
 ---
 
 ## Arquitetura
 
-- `src/cli.ts`: ponto de entrada CLI (`--port`, `--host`, `--lan`, `--token`, `--open`, `--help`).
-- `src/server/`: servidor HTTP nativo (`node:http`), autenticação opcional por token, streaming SSE e módulos de diagnóstico usando apenas a biblioteca padrão do Node (`net`, `dgram`, `dns`, `tls`, `crypto`, `os`, `child_process`).
-- `src/client/`: SPA em TypeScript puro compilado para ES Modules com tema minimalista matte e navegação horizontal por menus suspensos.
-- `src/shared/types.ts`: contratos TypeScript compartilhados entre backend e frontend.
-- `tests/redetools.test.mjs`: suíte automatizada nativa (`node:test`) cobrindo APIs, mocks UDP (SIP, STUN, SNMPv2c BER, NTP), WireGuard X25519, proteção `--token` e integridade dos módulos JS.
+```text
+RedeTools/
+├── docs/images/              # Logotipo e preview SVG
+├── scripts/                  # Utilitários de build (clean e copy-assets)
+├── src/
+│   ├── cli.ts                # Entrada CLI (--port, --host, --lan, --token, --open)
+│   ├── server/
+│   │   ├── app.ts            # Servidor HTTP nativo, auth por token e SSE
+│   │   ├── http-utils.ts     # Helpers HTTP e streaming
+│   │   └── tools/            # Módulos de diagnóstico (network, routing, snmp, voip, servers, firewall)
+│   ├── client/               # SPA em TypeScript puro (ES Modules, sem framework)
+│   └── shared/types.ts       # Contratos compartilhados entre servidor e cliente
+└── tests/redetools.test.mjs  # Testes automatizados (APIs, mocks UDP SIP/STUN/SNMP/NTP, WireGuard e auth)
+```
+
+---
+
+## Licença
+
+Distribuído sob a licença **MIT**.
